@@ -1,0 +1,18 @@
+@font-face { font-family: Baloo; font-weight: 500; src: url(../vendor/baloo-2-latin-500-normal.woff2); }
+@font-face { font-family: Baloo; font-weight: 800; src: url(../vendor/baloo-2-latin-800-normal.woff2); }
+@font-face { font-family: Baloo; font-weight: 500; src: url(../vendor/baloo-2-latin-ext-500-normal.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20C0; }
+@font-face { font-family: Baloo; font-weight: 800; src: url(../vendor/baloo-2-latin-ext-800-normal.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20C0; }
+:root { --pine: #0f3d35; --deep: #0a2c27; --moss: #1b5549; --paper: #fbf3e2; --ink: #1d2b28; --gold: #ffc53d; --red: #d8412f; --ok: #2f8f57; --c: #1b5549; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 500 18px/1.35 Baloo, system-ui, sans-serif; background: var(--pine); color: var(--paper); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; }
+button:disabled { cursor: default; opacity: .45; }
+button:focus-visible, input:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+b, strong, h1, h2, h3 { font-weight: 800; }
+.logo { color: var(--gold); line-height: .9; }
+.face { display: inline-grid; place-items: center; flex: none; width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--c); border: .09em solid var(--paper); line-height: 1; }
+.hl { list-style: none; padding: 0; }
+@keyframes pop { from { transform: translateY(18px); opacity: 0; } }
+.new { animation: pop .45s ease-out; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

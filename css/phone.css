@@ -1,0 +1,18 @@
+body { min-height: 100dvh; display: flex; flex-direction: column; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); touch-action: manipulation; }
+#hdr { display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: var(--deep); font-size: 20px; } #hdr[hidden] { display: none; } #hdr b { flex: 1; } #hdr strong { color: var(--gold); }
+#time { height: 8px; background: var(--deep); } #time i { display: block; height: 100%; background: var(--gold); transition: width .2s linear; }
+#main { flex: 1; width: 100%; max-width: 520px; margin: 0 auto; padding: 20px 18px 28px; display: flex; flex-direction: column; gap: 14px; }
+.logo { font-size: 76px; } h2 { font-size: 32px; line-height: 1.1; } .cat { color: var(--gold); font-weight: 800; margin-bottom: -10px; }
+.big-t { font-size: 32px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; } .big-t.ok { color: #7fe0a3; } .big-t.no { color: #ff9c8c; } .place { font-size: 150px; font-weight: 800; line-height: 1; color: var(--gold); }
+form { display: flex; flex-direction: column; gap: 16px; }
+input:not([type=checkbox]) { width: 100%; background: var(--paper); color: var(--ink); border: 0; border-radius: 16px; padding: 14px 18px; font-size: 24px; } #code { text-transform: uppercase; letter-spacing: .2em; }
+.big { background: var(--red); font-weight: 800; font-size: 24px; border-radius: 18px; padding: 15px 18px; width: 100%; line-height: 1.15; } .big:active { transform: scale(.98); }
+.ghost { background: none; border: 2px solid var(--paper); border-radius: 16px; padding: 11px 16px; }
+.faces { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; } .faces button { font-size: 32px; background: var(--moss); border-radius: 14px; padding: 6px 0; border: 3px solid transparent; } .faces .on { border-color: var(--gold); background: var(--deep); }
+.chk { display: flex; gap: 14px; align-items: center; background: var(--moss); border-radius: 16px; padding: 12px 16px; font-size: 16px; } .chk b { display: block; font-size: 19px; } .chk input { width: 28px; height: 28px; flex: none; accent-color: var(--red); }
+.lvs, .opts, .bets { display: grid; gap: 12px; } .lvs button { display: flex; align-items: center; gap: 16px; text-align: left; background: var(--paper); color: var(--ink); border-radius: 20px; padding: 12px 20px; border: 5px solid transparent; font-size: 21px; } .lvs b { font-size: 54px; line-height: 1; color: var(--red); width: 36px; } .lvs span { flex: 1; } .lvs .on { border-color: var(--gold); }
+.hl li { display: flex; gap: 12px; background: var(--paper); color: var(--ink); border-radius: 16px; padding: 10px 16px; margin-bottom: 8px; line-height: 1.25; } .hl b { color: var(--red); font-size: 24px; line-height: 1; }
+.opts .big { background: var(--paper); color: var(--ink); }
+.bets > div { display: flex; align-items: center; gap: 8px; background: var(--moss); border-radius: 16px; padding: 8px 10px; } .bets > div > span:nth-child(2) { flex: 1; min-width: 0; line-height: 1.1; overflow-wrap: anywhere; } .bets small { display: block; font-size: 13px; } .bets button { background: var(--deep); border-radius: 12px; padding: 11px 12px; white-space: nowrap; } .bets .y.on { background: var(--ok); font-weight: 800; } .bets .n.on { background: var(--red); font-weight: 800; }
+.vote { background: var(--gold); color: var(--ink); border-radius: 18px; padding: 14px; } .vote button { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 10px 24px; margin: 10px 8px 0 0; }
+#net { position: fixed; inset: auto 0 0; background: var(--gold); color: var(--ink); text-align: center; padding: 8px; font-weight: 800; } #net[hidden] { display: none; }
