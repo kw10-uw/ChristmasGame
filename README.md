@@ -1,6 +1,6 @@
 # Wiem! 🎄
 
-Rodzinny quiz na TV i telefony, inspirowany planszówką iKNOW. 1–10 graczy, 92 pytania w 15 kategoriach.
+Rodzinny quiz na TV i telefony, inspirowany planszówką iKNOW. 1–10 graczy, 168 pytań w 15 kategoriach.
 
 ## Uruchomienie na laptopie (Node.js 18+, bez instalowania paczek)
 
