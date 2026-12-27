@@ -1,6 +1,7 @@
 import * as G from './game.js';
 import { createHost } from './net.js';
 import { sfx, unlockAudio } from './sfx.js';
+import { mountScene, LOGO, confetti } from './scene.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -41,17 +42,17 @@ function onMsg(cid, m) {
 const face = (p, cls = '') => `<span class="face ${cls}" style="--c:${p.color}">${esc(p.av)}</span>`;
 const RULES = `<ol class="rules"><li>Widzisz kategorię i pytanie. Wybierz, ilu podpowiedzi potrzebujesz: <b>1</b> daje 5 pkt, <b>2</b> dają 3, <b>3</b> dają 1.</li><li>Obstaw, kto z rodziny odpowie dobrze, a kto nie. Trafiony zakład +1, chybiony −1.</li><li>Podpowiedzi idą od trudnej do łatwej. Odpowiadasz na telefonie.</li></ol>`;
 const SCREENS = {
-  lobby: () => `<section class="lobby"><div><h1 class="logo">Wiem!</h1>${RULES}
+  lobby: () => `<section class="lobby"><div>${LOGO}${RULES}
       <div class="roster">${S.players.map((p) => `<button class="who ${p.online ? '' : 'off'}" data-kick="${esc(p.cid)}" title="Kliknij, aby usunąć">${face(p)}<b>${esc(p.name)}</b></button>`).join('') || '<p class="hint0">Zeskanujcie kod telefonem, żeby dołączyć</p>'}</div>
       <div class="start"><button id="start" ${S.players.length ? '' : 'disabled'}>Zaczynamy</button><div class="seg" role="group" aria-label="Liczba rund">${[6, 10, 15].map((n) => `<button data-r="${n}" class="${S.total === n ? 'on' : ''}">${n} rund</button>`).join('')}</div></div></div>
     <aside class="join"><div id="qr"></div><p id="url">${esc(net ? net.joinUrl.replace(/^https?:\/\//, '').replace(/\?.*/, '') : '')}</p><p>Kod pokoju</p><strong>${S.code}</strong></aside></section>`,
   cat: () => { const p = G.P(S, S.R.picker); return `<section class="mid">${face(p, 'xl')}<h2>${esc(p.name)} wybiera kategorię</h2><div class="cats">${G.view(S, p.cid).cats?.map((c) => `<div><span>${c.icon}</span>${c.name}</div>`).join('') || ''}</div></section>`; },
   lv: (q) => `<section class="mid"><p class="cat">${q.cat.icon} ${q.cat.name}</p><h2 class="ask">${q.ask}</h2><p class="lead">Ilu podpowiedzi potrzebujesz?</p><div class="lvs">${[1, 2, 3].map((n) => `<div><b>${n}</b><span>${G.PTS[n]} pkt</span></div>`).join('')}</div></section>`,
-  bet: (q) => `<section class="mid"><p class="cat">${q.cat.icon} ${q.cat.name}</p><h2 class="ask">${q.ask}</h2><p class="lead">Kto będzie wiedział? Obstawiajcie na telefonach</p><div class="lvcols">${[1, 2, 3].map((n) => `<div><h3>${n} · ${G.PTS[n]} pkt</h3>${S.R.who.filter((c) => S.R.lv[c] === n && G.P(S, c)).map((c) => `<p>${face(G.P(S, c))}${esc(G.P(S, c).name)}</p>`).join('')}</div>`).join('')}</div></section>`,
+  bet: (q) => `<section class="mid ${S.R.who.length > 6 ? "tight" : ""}"><p class="cat">${q.cat.icon} ${q.cat.name}</p><h2 class="ask">${q.ask}</h2><p class="lead">Kto będzie wiedział? Obstawiajcie na telefonach</p><div class="lvcols">${[1, 2, 3].map((n) => `<div><h3>${n} · ${G.PTS[n]} pkt</h3>${S.R.who.filter((c) => S.R.lv[c] === n && G.P(S, c)).map((c) => `<p>${face(G.P(S, c))}${esc(G.P(S, c).name)}</p>`).join('')}</div>`).join('')}</div></section>`,
   hint: (q) => `<section class="hints"><p class="cat">${q.cat.icon} ${q.cat.name}</p><h2 class="ask">${q.ask}</h2>${hintList(q, S.R.hint)}</section>`,
   reveal: (q) => { const pts = G.roundPoints(S); const sg = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + -n : '0'); return `<section class="rev"><div><p class="cat">${q.cat.icon} ${q.ask}</p><h2 class="answer">${q.answer}</h2>${hintList(q, 3)}</div>
-    <table class="${S.R.who.length > 6 ? 'dense' : ''}"><thead><tr><th></th><th>Odpowiedź</th><th>Wiedza</th><th>Zakłady</th></tr></thead><tbody>${S.R.who.filter((c) => G.P(S, c)).map((c) => { const p = G.P(S, c), a = S.R.appeals[c]; return `<tr class="${S.R.ok[c] ? 'ok' : 'no'}"><td>${face(p)}</td><td><small>${esc(p.name)}${a ? (a.done ? (a.won ? ' · rodzina uznała' : ' · nie uznano') : ' · rodzina głosuje…') : ''}</small>${S.R.ok[c] ? '✓' : '✗'} ${esc(S.R.ans[c] || 'brak')}</td><td>${sg(pts[c].know)}</td><td>${sg(pts[c].bet)}</td></tr>`; }).join('')}</tbody></table></section>`; },
-  final: () => { const r = G.ranking(S), pl = (p) => 1 + S.players.filter((x) => x.score > p.score).length; return `<section class="mid"><h1 class="logo">Koniec gry</h1><div class="podium">${[1, 0, 2].filter((i) => r[i]).map((i) => `<div class="p${i + 1}">${face(r[i], 'xl')}<b>${esc(r[i].name)}</b><div><strong>${pl(r[i])}</strong>${r[i].score} pkt</div></div>`).join('')}</div><button id="again">Jeszcze raz</button></section>`; },
+    <div class="sheet"><table class="${S.R.who.length > 6 ? 'dense' : ''}"><thead><tr><th></th><th>Odpowiedź</th><th>Wiedza</th><th>Zakłady</th></tr></thead><tbody>${S.R.who.filter((c) => G.P(S, c)).map((c) => { const p = G.P(S, c), a = S.R.appeals[c]; return `<tr class="${S.R.ok[c] ? 'ok' : 'no'}"><td>${face(p)}</td><td><small>${esc(p.name)}${a ? (a.done ? (a.won ? ' · rodzina uznała' : ' · nie uznano') : ' · rodzina głosuje…') : ''}</small>${S.R.ok[c] ? '✓' : '✗'} ${esc(S.R.ans[c] || 'brak')}</td><td>${sg(pts[c].know)}</td><td>${sg(pts[c].bet)}</td></tr>`; }).join('')}</tbody></table></div></section>`; },
+  final: () => { const r = G.ranking(S), pl = (p) => 1 + S.players.filter((x) => x.score > p.score).length; return `<section class="mid"><h1 class="logo">Koniec gry</h1><div class="podium">${[1, 0, 2].filter((i) => r[i]).map((i) => `<div class="p${i + 1}">${face(r[i], 'xl')}<b>${esc(r[i].name)}</b><div><strong>${pl(r[i])}</strong>${String(r[i].score).replace('-', '−')} pkt</div></div>`).join('')}</div><button id="again">Jeszcze raz</button></section>`; },
 };
 const hintList = (q, n) => `<ol class="hl">${q.hints.map((h, i) => (i < n ? `<li class="${i === n - 1 && S.phase === 'hint' ? 'new' : ''}"><b>${i + 1}</b>${h}</li>` : `<li class="wait"><b>${i + 1}</b></li>`)).join('')}</ol>`;
 function chip(c) {
@@ -73,7 +74,7 @@ function draw() {
     $('#main').innerHTML = lastHTML = html;
     if (S.phase === 'lobby') qr();
   }
-  $('#strip').innerHTML = S.phase === 'lobby' || S.phase === 'final' ? '' : S.players.map((p) => `<div class="pl ${p.online ? '' : 'off'} ${/!|gotowe|obstawione|jest/.test(chip(p.cid)) ? 'done' : ''}">${face(p)}<div><b>${esc(p.name)}</b><small>${p.online ? chip(p.cid) : 'rozłączony telefon'}</small></div><strong>${G.total(S, p.cid)}</strong></div>`).join('');
+  $('#strip').innerHTML = S.phase === 'lobby' || S.phase === 'final' ? '' : S.players.map((p) => `<div class="pl ${p.online ? '' : 'off'} ${/!|gotowe|obstawione|jest/.test(chip(p.cid)) ? 'done' : ''}">${face(p)}<div><b>${esc(p.name)}</b><small>${p.online ? chip(p.cid) : 'rozłączony telefon'}</small></div><strong>${String(G.total(S, p.cid)).replace('-', '−')}</strong></div>`).join('');
   document.body.dataset.phase = S.phase;
   $('#bPause').textContent = S.paused ? 'Wznów ▶' : 'Pauza ⏸';
   $('#bVoice').textContent = voice ? 'Lektor: tak' : 'Lektor: nie';
@@ -85,7 +86,7 @@ function entered() {
   if (S.phase === 'lv') say(`${q.cat.name}. ${q.ask}`);
   if (S.phase === 'hint') { sfx.whoosh(); say(q.hints[S.R.hint - 1]); }
   if (S.phase === 'reveal') { Object.values(S.R.ok).some(Boolean) ? sfx.star() : sfx.bad(); say(q.answer); }
-  if (S.phase === 'final') sfx.fanfare();
+  if (S.phase === 'final') { sfx.fanfare(); confetti(); }
 }
 function say(t) {
   if (!voice || !window.speechSynthesis) return;
@@ -103,7 +104,7 @@ let beep = 0;
 function clock() {
   const el = $('#clock'); if (!el || !S.R) return;
   const s = Math.ceil((S.paused || Math.max(0, S.deadline - Date.now())) / 1000);
-  el.textContent = S.paused ? 'Pauza' : s; el.className = !S.paused && s <= 5 ? 'low' : '';
+  el.textContent = S.paused ? "II" : s; el.className = !S.paused && s <= 5 ? 'low' : '';
   if (!S.paused && s <= 5 && s > 0 && s !== beep && S.phase !== 'reveal') sfx.tick();
   beep = s;
 }
@@ -136,6 +137,7 @@ document.addEventListener('keydown', (e) => {
 document.querySelectorAll('#tools button').forEach((b) => b.addEventListener('click', () => b.blur()));
 const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $('#stage').style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
 addEventListener('resize', fit); fit();
+mountScene($('#stage'), true);
 
 draw();
 createHost(S.code, {

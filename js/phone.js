@@ -1,4 +1,5 @@
 import { joinRoom } from './net.js';
+import { mountScene, LOGO } from './scene.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -15,13 +16,14 @@ let wake = null;
 const awake = async () => { try { if (!wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.onrelease = () => { wake = null; }; } } catch { /* nieobsługiwane */ } };
 document.addEventListener('pointerdown', awake);
 
+mountScene(document.body, false);
 const M = $('#main');
 const room = (qs.get('room') || '').toUpperCase();
 if (!room) {
-  M.innerHTML = `<h1 class="logo">Wiem!</h1><form id="f"><label>Kod pokoju z TV<input id="code" maxlength="4" autocapitalize="characters" autocomplete="off" required></label><button class="big">Dołącz</button></form>`;
+  M.innerHTML = `${LOGO}<form id="f"><label>Kod pokoju z TV<input id="code" maxlength="4" autocapitalize="characters" autocomplete="off" required></label><button class="big">Dołącz</button></form>`;
   $('#f').onsubmit = (e) => { e.preventDefault(); const u = new URL(location.href); u.searchParams.set('room', $('#code').value.trim().toUpperCase()); location.href = u.href; };
 } else {
-  M.innerHTML = `<h1 class="logo">Wiem!</h1><p class="big-t">Łączę z TV…</p><div id="slow"></div>`;
+  M.innerHTML = `${LOGO}<p class="big-t">Łączę z TV…</p><div id="slow"></div>`;
   setTimeout(() => { if (!v && $('#slow')) $('#slow').innerHTML = `<p>Nie łączy? Telefon musi być w tym samym Wi-Fi co laptop. Wyłącz VPN i otwórz link w Safari albo Chrome.</p><button class="big" onclick="location.reload()">Spróbuj ponownie</button>`; }, 9000);
   joinRoom(room, cid, { onMsg: (m) => { if (m.t === 'view') { v = m.v; end = v.paused ? 0 : Date.now() + (v.left || 0); render(); } }, onStatus: (ok) => { $('#net').hidden = ok || !v; } }).then((n) => { net = n; });
 }
@@ -33,7 +35,7 @@ const sg = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + -n : '0');
 function joinForm() {
   const old = JSON.parse(localStorage.getItem(NS + 'ja') || '{}');
   let av = old.av || FACES.find((f) => !(v.taken || []).includes(f)) || FACES[0];
-  M.innerHTML = v.full ? '<p class="big-t">Pokój jest pełny (10 osób)</p>' : `<h1 class="logo">Wiem!</h1><form id="f"><label>Twoje imię<input id="name" maxlength="12" autocomplete="off" value="${esc(old.name || '')}" required></label>
+  M.innerHTML = v.full ? '<p class="big-t">Pokój jest pełny (10 osób)</p>' : `${LOGO}<form id="f"><label>Twoje imię<input id="name" maxlength="12" autocomplete="off" value="${esc(old.name || '')}" required></label>
     <div class="faces" role="group" aria-label="Postać">${FACES.map((f) => `<button type="button" data-f="${f}" class="${f === av ? 'on' : ''}">${f}</button>`).join('')}</div>
     <label class="chk"><input type="checkbox" id="easy" ${old.easy ? 'checked' : ''}><span><b>Tryb łatwy</b>Wybierasz z czterech odpowiedzi zamiast pisać. Dla dzieci i dziadków.</span></label><button class="big">Gram</button></form>`;
   if (v.full) return;
@@ -44,7 +46,7 @@ function joinForm() {
 function render() {
   const h = $('#hdr');
   h.hidden = !v.me;
-  if (v.me) { document.body.style.setProperty('--c', v.me.color); h.innerHTML = `<span class="face">${esc(v.me.av)}</span><b>${esc(v.me.name)}</b><strong>${v.me.score} pkt</strong>`; }
+  if (v.me) { document.body.style.setProperty('--c', v.me.color); h.innerHTML = `<span class="face">${esc(v.me.av)}</span><b>${esc(v.me.name)}</b><strong>${String(v.me.score).replace('-', '−')} pkt</strong>`; }
   $('#time').hidden = !v.step || !v.dur || ['lobby', 'final'].includes(v.type);
   if (editing) return;
   // nie przerysowuj ekranu, na którym ktoś właśnie pisze lub wybiera

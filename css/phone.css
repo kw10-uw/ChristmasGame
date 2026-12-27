@@ -16,3 +16,16 @@ input:not([type=checkbox]) { width: 100%; background: var(--paper); color: var(-
 .bets > div { display: flex; align-items: center; gap: 8px; background: var(--moss); border-radius: 16px; padding: 8px 10px; } .bets > div > span:nth-child(2) { flex: 1; min-width: 0; line-height: 1.1; overflow-wrap: anywhere; } .bets small { display: block; font-size: 13px; } .bets button { background: var(--deep); border-radius: 12px; padding: 11px 12px; white-space: nowrap; } .bets .y.on { background: var(--ok); font-weight: 800; } .bets .n.on { background: var(--red); font-weight: 800; }
 .vote { background: var(--gold); color: var(--ink); border-radius: 18px; padding: 14px; } .vote button { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 10px 24px; margin: 10px 8px 0 0; }
 #net { position: fixed; inset: auto 0 0; background: var(--gold); color: var(--ink); text-align: center; padding: 8px; font-weight: 800; } #net[hidden] { display: none; }
+
+/* ---- zima ---- */
+body { background: linear-gradient(#0c1638, #1c3a68 60%, #3f6d94) fixed; position: relative; }
+#scene { position: fixed; z-index: -1; } #scene > svg:first-child { inset: auto 0 0; height: 240px; opacity: .9; } #scene .garland { top: 0; }
+#hdr { background: rgba(8, 16, 42, .82); padding-top: 14px; position: relative; } #hdr:not([hidden]) ~ #main { padding-top: 24px; }
+#main { padding-top: 56px; padding-bottom: 110px; } .logo { font-size: 84px; margin-left: 8px; }
+h2, .big-t, #main > p { text-shadow: 0 2px 6px rgba(6, 14, 45, .7); }
+.big { box-shadow: 0 5px 0 #96281a; } .big:active { transform: translateY(4px); box-shadow: 0 1px 0 #96281a; } .big:disabled { opacity: 1; background: #54617f; box-shadow: none; }
+.opts .big { box-shadow: 0 5px 0 #cdbd98; } .ghost { background: rgba(11, 22, 54, .72); }
+.faces button, .chk, .bets > div { background: rgba(11, 22, 54, .72); } .faces .on { background: #96281a; } .bets button { background: #2c4579; } .bets > div { padding-top: 12px; }
+.lvs button { position: relative; color: #fff; box-shadow: 0 6px 16px rgba(6, 14, 45, .4); } .lvs button:nth-child(1) { background: #c93828; } .lvs button:nth-child(2) { background: #1f7a52; } .lvs button:nth-child(3) { background: #2b5fa8; } .lvs b, .lvs strong { color: #ffe08a; }
+.hl li { border-left: 12px solid; border-image: repeating-linear-gradient(135deg, #d8412f 0 9px, #fff 9px 18px) 0 0 0 12; }
+#hdr { background: #0a1433; }
