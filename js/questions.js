@@ -81,6 +81,47 @@ export const CATS = {
     ['Kto to?', 'Ludwig van Beethoven', ['beethoven', 'betowen'], ['Urodził się w Bonn, a karierę zrobił w Wiedniu', 'Komponował, choć tracił słuch', 'Napisał „Dla Elizy” i muzykę do „Ody do radości”'], ['Wolfgang Amadeus Mozart', 'Jan Sebastian Bach', 'Antonio Vivaldi']],
     ['Jaka to piosenka?', 'Last Christmas', ['last xmas'], ['Teledysk nakręcono w szwajcarskim kurorcie Saas-Fee', 'Wydano ją w 1984 roku', 'Zespół Wham! śpiewa o sercu oddanym w zeszłe święta'], ['All I Want for Christmas Is You', 'Jingle Bells', 'Driving Home for Christmas']],
   ] },
+  dekady: { name: 'Która to dekada?', icon: '📅', q: [
+    ['Jaka to dekada XX wieku?', 'Lata 20.', ['20', '1920', 'lata dwudzieste', 'dwudzieste'], ['Odkryto grobowiec Tutanchamona', 'Alexander Fleming odkrył penicylinę', 'Józef Piłsudski przeprowadził przewrót majowy'], ['Lata 10.', 'Lata 30.', 'Lata 50.']],
+    ['Jaka to dekada XX wieku?', 'Lata 30.', ['30', '1930', 'lata trzydzieste', 'trzydzieste'], ['Odkryto Plutona', 'Disney pokazał „Królewnę Śnieżkę”', 'Wybuchła II wojna światowa'], ['Lata 20.', 'Lata 40.', 'Lata 50.']],
+    ['Jaka to dekada XX wieku?', 'Lata 60.', ['60', '1960', 'lata szescdziesiate', 'szescdziesiate'], ['Zaczęto budować Mur Berliński', 'W Dallas zginął prezydent Kennedy', 'Człowiek stanął na Księżycu'], ['Lata 50.', 'Lata 70.', 'Lata 80.']],
+    ['Jaka to dekada XX wieku?', 'Lata 70.', ['70', '1970', 'lata siedemdziesiate', 'siedemdziesiate'], ['Powstała firma Apple', 'Polscy piłkarze zajęli trzecie miejsce na mundialu w RFN', 'Karol Wojtyła został papieżem'], ['Lata 50.', 'Lata 60.', 'Lata 80.']],
+    ['Jaka to dekada XX wieku?', 'Lata 80.', ['80', '1980', 'lata osiemdziesiate', 'osiemdziesiate'], ['Powstała gra Tetris', 'Doszło do katastrofy w Czarnobylu', 'W Polsce wprowadzono stan wojenny'], ['Lata 60.', 'Lata 70.', 'Lata 90.']],
+    ['Jaka to dekada XX wieku?', 'Lata 90.', ['90', '1990', 'lata dziewiecdziesiate', 'dziewiecdziesiate'], ['Urodziła się sklonowana owca Dolly', 'Wisława Szymborska dostała Nobla', 'Z polskich banknotów skreślono cztery zera'], ['Lata 60.', 'Lata 70.', 'Lata 80.']],
+  ] },
+  liczby: { name: 'Jaka to liczba?', icon: '🔢', q: [
+    ['Jaka to liczba?', '7', ['siedem'], ['Tyle kręgów szyjnych ma człowiek', 'Na tylu wzgórzach zbudowano Rzym', 'Tylu krasnoludków miała Śnieżka'], ['5', '9', '12']],
+    ['Jaka to liczba?', '12', ['dwanascie'], ['Tyle gwiazd jest na fladze Unii Europejskiej', 'Tyle prac wykonał Herakles', 'Tyle potraw stawia się na wigilijnym stole'], ['7', '10', '24']],
+    ['Jaka to liczba?', '16', ['szesnascie'], ['Tyle bierek ma na początku partii każdy szachista', 'Tyle województw ma Polska', 'To cztery razy cztery'], ['12', '18', '20']],
+    ['Jaka to liczba?', '64', ['szescdziesiat cztery'], ['Tyle jest kodonów w kodzie genetycznym', 'Tyle pól ma szachownica', 'To osiem razy osiem'], ['32', '81', '100']],
+    ['Jaka to liczba?', '88', ['osiemdziesiat osiem'], ['Na tyle gwiazdozbiorów podzielono niebo', 'Tyle klawiszy ma typowy fortepian', 'Wygląda jak dwa bałwanki obok siebie'], ['66', '77', '99']],
+    ['Jaka to liczba?', '100', ['sto'], ['Tyle senatorów zasiada w polskim Senacie', 'W tylu stopniach Celsjusza wrze woda na poziomie morza', 'Tyle groszy ma złotówka'], ['50', '60', '1000']],
+  ] },
+  popkultura: { name: 'Polskie hity', icon: '📺', q: [
+    ['Jaki to polski film?', 'Seksmisja', ['sexmisja'], ['Nakręcił go Juliusz Machulski', 'Dwaj mężczyźni budzą się po długiej hibernacji', 'Trafiają do podziemnego świata samych kobiet'], ['Miś', 'Kiler', 'Rejs']],
+    ['Jaki to polski film?', 'Znachor', [], ['W wersji z 1982 roku główną rolę zagrał Jerzy Bińczycki', 'Sławny chirurg traci pamięć', 'Leczy ludzi na wsi, a w sądzie okazuje się profesorem Wilczurem'], ['Nad Niemnem', 'Chłopi', 'Potop']],
+    ['Jaki to polski serial?', 'Czterej pancerni i pies', ['czterej pancerni', '4 pancerni', '4 pancerni i pies'], ['Powstał na podstawie książki Janusza Przymanowskiego', 'Bohaterowie jeżdżą pojazdem o imieniu Rudy', 'W załodze jest Szarik'], ['Stawka większa niż życie', 'Janosik', 'Alternatywy 4']],
+    ['Jaki to bohater kreskówki?', 'Reksio', ['reksio pies'], ['Narodził się w studiu w Bielsku-Białej', 'W swoich przygodach nie mówi', 'To łaciaty piesek'], ['Krecik', 'Miś Uszatek', 'Koziołek Matołek']],
+    ['Jaki to bohater?', 'Geralt z Rivii', ['geralt', 'wiedzmin', 'wiedzmin geralt'], ['Zadebiutował w 1986 roku w miesięczniku „Fantastyka”', 'Kolejne swoje konie nazywa Płotka', 'Białowłosy zabójca potworów z książek Sapkowskiego'], ['Jaskier', 'Pan Twardowski', 'Conan Barbarzyńca']],
+    ['Jaki to polski zespół?', 'Czerwone Gitary', ['czerwone gitary zespol'], ['Powstał w 1965 roku w Gdańsku', 'Grali w nim Seweryn Krajewski i Krzysztof Klenczon', 'W nazwie ma kolor i instrument'], ['Skaldowie', 'Budka Suflera', 'Perfect']],
+    ['Jaka to polska piosenkarka?', 'Maryla Rodowicz', ['rodowicz', 'maryla'], ['Śpiewała na otwarciu mundialu w 1974 roku', 'Jej przeboje to „Małgośka” i „Niech żyje bal”', 'Słynie z szalonych kostiumów i koncertów sylwestrowych'], ['Beata Kozidrak', 'Edyta Górniak', 'Kayah']],
+  ] },
+  budowle: { name: 'Budowle', icon: '🗼', q: [
+    ['Jaka to budowla?', 'Koloseum', ['koloseum w rzymie', 'colosseum'], ['Wznieśli ją cesarze z dynastii Flawiuszy', 'Mieściła dziesiątki tysięcy widzów', 'Walczyli w niej gladiatorzy'], ['Panteon', 'Akropol', 'Krzywa Wieża w Pizie']],
+    ['Jaka to budowla?', 'Krzywa Wieża w Pizie', ['krzywa wieza', 'wieza w pizie'], ['Budowano ją prawie dwieście lat', 'Jest dzwonnicą stojącą obok katedry', 'Turyści na zdjęciach udają, że ją podpierają'], ['Big Ben', 'Wieża Eiffla', 'Koloseum']],
+    ['Co to za pomnik?', 'Statua Wolności', ['pomnik wolnosci'], ['Jej szkielet zaprojektował Gustave Eiffel', 'Była prezentem od Francuzów', 'Stoi w Nowym Jorku z pochodnią w ręce'], ['Chrystus Zbawiciel w Rio', 'Warszawska Syrenka', 'Posąg Zeusa']],
+    ['Jaka to budowla?', 'Tadż Mahal', ['taj mahal', 'tadz mahal w agrze'], ['Władca wzniósł ją jako grobowiec ukochanej żony', 'Stoi w Agrze', 'Jest z białego marmuru i jest symbolem Indii'], ['Hagia Sophia', 'Angkor Wat', 'Petra']],
+    ['Jaka to budowla?', 'Pałac Kultury i Nauki', ['palac kultury', 'pkin', 'palac kultury w warszawie'], ['Zaprojektował ją Lew Rudniew', 'Otwarto ją w 1955 roku', 'Stoi w centrum Warszawy i ma iglicę'], ['Zamek Królewski', 'Spodek', 'Sky Tower']],
+    ['Jaka to budowla?', 'Sagrada Família', ['sagrada', 'sagrada familia w barcelonie'], ['Zaczęto ją budować w 1882 roku', 'Zaprojektował ją Antoni Gaudí', 'To najsłynniejszy kościół Barcelony'], ['Notre-Dame', 'Alhambra', 'Bazylika Świętego Piotra']],
+  ] },
+  ziemia: { name: 'Planeta Ziemia', icon: '🌋', q: [
+    ['Jaka to rzeka?', 'Nil', ['rzeka nil', 'nile'], ['Ma dwa główne dopływy: Biały i Błękitny', 'Płynie przez Chartum i Kair', 'Nad nią żyli faraonowie'], ['Kongo', 'Amazonka', 'Niger']],
+    ['Jaka to pustynia?', 'Sahara', [], ['Kilka tysięcy lat temu były tu jeziora i hipopotamy', 'Jest niemal tak duża jak Stany Zjednoczone', 'Zajmuje północ Afryki'], ['Gobi', 'Atakama', 'Kalahari']],
+    ['Jaka to góra?', 'Mount Everest', ['everest', 'czomolungma'], ['Nazwano ją na cześć brytyjskiego geodety', 'Pierwsi weszli na nią Hillary i Tenzing', 'Jest najwyższa na świecie'], ['K2', 'Kilimandżaro', 'Mont Blanc']],
+    ['Jakie to morze?', 'Bałtyk', ['morze baltyckie', 'baltyckie'], ['Po epoce lodowcowej było jeziorem', 'Jego woda jest tylko lekko słona', 'Leżą nad nim Sopot i Hel'], ['Morze Czarne', 'Morze Północne', 'Adriatyk']],
+    ['Jaki to kontynent?', 'Antarktyda', ['antarktyka'], ['Pada tu tak mało, że uznaje się go za pustynię', 'Nie ma na nim żadnego państwa', 'Leży na nim biegun południowy'], ['Australia', 'Afryka', 'Ameryka Południowa']],
+    ['Jaki to wulkan?', 'Wezuwiusz', ['vesuvio'], ['Ostatni raz wybuchł w 1944 roku', 'Widać go z Neapolu', 'Zniszczył Pompeje'], ['Etna', 'Fudżi', 'Stromboli']],
+  ] },
 };
 export const byId = (id) => { const [c, i] = id.split(':'); const q = CATS[c].q[+i]; return { cat: CATS[c], ask: q[0], answer: q[1], alt: q[2], hints: q[3], wrong: q[4] }; };
 export const unused = (cat, used) => CATS[cat].q.map((_, i) => `${cat}:${i}`).filter((id) => !used.includes(id));

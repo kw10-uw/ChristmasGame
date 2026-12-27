@@ -17,6 +17,12 @@ test('literówki i ogonki', () => {
   assert.ok(G.matches('krol lew', q)); assert.ok(G.matches('KRÓL LWE!', { ...q, answer: 'Król Lwe' }));
   assert.ok(G.matches('to jest król lew', q)); assert.ok(!G.matches('', q)); assert.ok(!G.matches('lew', q));
 });
+test('liczby i dekady', () => {
+  const q = byId('dekady:2');
+  for (const a of ['60', 'lata 60', 'w latach 60-tych', '1960', 'lata sześćdziesiąte']) assert.ok(G.matches(a, q), a);
+  for (const a of ['lata 90', 'lata 61', '50 60', 'lata siedemdziesiąte']) assert.ok(!G.matches(a, q), a);
+  assert.ok(!G.matches('13', byId('liczby:1'))); assert.ok(G.matches('dwanaście', byId('liczby:1')));
+});
 const setup = (n) => { const S = G.fresh('T'); for (let i = 0; i < n; i++) G.handle(S, 'p' + i, { t: 'join', name: 'G' + i, av: 'x' }); S.total = 2; G.startGame(S); return S; };
 const say = (S, c, m) => G.handle(S, c, { step: G.step(S), ...m });
 test('runda: punkty, zakłady, odwołanie, finał', () => {

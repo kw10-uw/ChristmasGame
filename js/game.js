@@ -24,6 +24,10 @@ export function matches(text, q) {
   if (q.wrong.some((w) => norm(w) === a)) return false;
   return [q.answer, ...q.alt].map(norm).some((g) => {
     if (a === g || a.replace(/ /g, '') === g.replace(/ /g, '')) return true;
+    // liczby muszą się zgadzać co do cyfry: „w latach 60-tych” tak, „lata 50” nie
+    const dig = (x) => x.replace(/\D/g, '');
+    if (/^\d+$/.test(g)) return dig(a) === g;
+    if (dig(a) !== dig(g)) return false;
     const extra = a.split(' ').length - g.split(' ').length;
     if (g.length > 2 && extra > 0 && extra <= 2 && ` ${a} `.includes(` ${g} `)) return true;
     return lev(a, g) <= (g.length >= 9 ? 2 : g.length >= 5 ? 1 : 0);
